@@ -1,0 +1,51 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Inscription{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+{% endblock %}
+
+{% block body %}
+<div class="wrapper">
+    <h2>Inscription</h2>
+
+ 
+
+    {{ form_start(form, {'attr': {'class': 'form'}}) }}
+
+    <div class="input-field">
+        {{ form_widget(form.nom, {'attr': {'required': 'required'}}) }}
+        {{ form_label(form.nom, 'Entrez votre nom') }}
+        {{ form_errors(form.nom) }}
+    </div>
+
+    <div class="input-field">
+        {{ form_widget(form.prenom, {'attr': {'required': 'required'}}) }}
+        {{ form_label(form.prenom, 'Entrez votre prénom') }}
+        {{ form_errors(form.prenom) }}
+    </div>
+
+    <div class="input-field">
+        {{ form_widget(form.email, {'attr': {'required': 'required'}}) }}
+        {{ form_label(form.email, 'Entrez votre email') }}
+        {{ form_errors(form.email) }}
+    </div>
+
+    <div class="input-field">
+        {{ form_widget(form.password, {'attr': {'required': 'required'}}) }}
+        {{ form_label(form.password, 'Entrez votre mot de passe') }}
+        {{ form_errors(form.password) }}
+    </div>
+
+    {{ form_rest(form) }} {# Includes CSRF token #}
+
+    <button type="submit">S'inscrire</button>
+
+    <div class="register">
+        <p>Déjà un compte ? <a href="{{ path('app_login') }}">Connectez-vous</a></p>
+    </div>
+    {{ form_end(form) }}
+</div>
+{% endblock %}
